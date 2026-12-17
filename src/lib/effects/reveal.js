@@ -9,10 +9,13 @@ export default function initReveal() {
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target, to = +el.dataset.to, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
-    cio.unobserve(el); if (reduce || to < 10) return;
-    const fin = el.textContent, t0 = performance.now();
-    const step = t => { const p = Math.min(1, (t - t0) / 1400), v = to * (1 - Math.pow(1 - p, 3)); el.textContent = p < 1 ? pre + Math.round(v) + suf : fin; if (p < 1) requestAnimationFrame(step); };
+    cio.unobserve(el); if (!to) return;
+    const fin = el.dataset.fin || el.textContent, t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / (to < 10 ? 1000 : 1800)), v = to * (1 - Math.pow(1 - p, 3)); el.textContent = p < 1 ? pre + Math.round(v) + suf : fin; if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }), { threshold: 0.6 });
-  $$('[data-to]').forEach(el => cio.observe(el));
+  // Start each number at 0 so it counts up when scrolled into view.
+  // Skipped for reduced motion; fin is kept once so a second init (StrictMode) never locks in "0".
+  if (reduce) return;
+  $$('[data-to]').forEach(el => { if (!el.dataset.fin) el.dataset.fin = el.textContent; el.textContent = (el.dataset.pre || '') + '0' + (el.dataset.suf || ''); cio.observe(el); });
 }
