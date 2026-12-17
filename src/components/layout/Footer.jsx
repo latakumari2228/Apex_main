@@ -1,4 +1,4 @@
-// Footer. Tailwind, mobile-first: one column on phones, three from 801px.
+// Footer. Tailwind, mobile-first: on phones the intro is full width and the two link lists sit side by side; three columns from 801px.
 import { LINKS } from '../../config/site.js';
 
 const link = 'text-[#DDE3F0] no-underline hover:text-white';
@@ -6,9 +6,9 @@ const h4 = 'm-0 mb-2.5 text-[14px] text-white';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#07080C] px-[max(5vw,18px)] pb-[110px] pt-14 text-[15px] text-haze">
-      <div className="wrap grid grid-cols-1 gap-x-10 gap-y-7 md2:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))]">
-        <div>
+    <footer className="bg-[#07080C] px-[max(5vw,18px)] pb-[110px] pt-12 text-[14px] md2:pt-14 md2:text-[15px] text-haze">
+      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-8 md2:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))] md2:gap-x-10">
+        <div className="col-span-2 md2:col-span-1">
           <a href="#top" aria-label="Apex Consulting" className={link}>
             <svg className="h-9 w-[86px] text-white" viewBox="0 0 168 70" aria-hidden="true">
               <use href="#apex" />
