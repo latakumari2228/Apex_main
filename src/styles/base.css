@@ -442,3 +442,11 @@ input:focus-visible {
     text-decoration-color: var(--red);
   }
 }
+
+/* Home top bar "Book a call" gradient */
+.top .btn.book {
+  background: linear-gradient(135deg, #1b4aa6 0%, #255dc8 45%, #5b8cff 100%);
+}
+.top .btn.book:hover {
+  background: linear-gradient(135deg, #2257c0 0%, #2a68dc 45%, #7aa3ff 100%);
+}

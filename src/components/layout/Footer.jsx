@@ -37,7 +37,9 @@ export default function Footer() {
             <a className={link} href="https://www.instagram.com/apexconsulting.co/" target="_blank" rel="noopener">Instagram</a>
             <a className={link} href="https://www.linkedin.com/company/apex-consulting-com/" target="_blank" rel="noopener">LinkedIn</a>
             <a className={link} href="https://www.youtube.com/@ecomaditya/featured" target="_blank" rel="noopener">YouTube</a>
-            <a className={link} href="https://hookhouse.in/#privacy" target="_blank" rel="noopener">Privacy · Terms · Refunds</a>
+            <a className={link} href="/privacy-policy/">Privacy</a>
+            <a className={link} href="/terms-of-service/">Terms</a>
+            <a className={link} href="/refund-policy/">Refunds</a>
           </nav>
         </div>
       </div>

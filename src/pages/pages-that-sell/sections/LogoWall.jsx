@@ -43,7 +43,7 @@ export default function LogoWall({ v }) {
               <div className="lh" key={b.name}>
                 <span className="tag">Hero brand</span>
                 <div>
-                  <img src={b.src} alt={b.name} className="logo-img logo-img-hero" />
+                  <img loading="lazy" decoding="async" src={b.src} alt={b.name} className="logo-img logo-img-hero" />
                 </div>
               </div>
             ))}
@@ -54,9 +54,6 @@ export default function LogoWall({ v }) {
                 <img src={b.src} alt={b.name} loading="lazy" className="logo-img" />
               </div>
             ))}
-            <a className="ls empty" href="#book" data-track="book" data-section="logos">
-              Your brand?
-            </a>
           </div>
           {TICKER.length > 0 && (
             <div className="ticker" aria-label="Client results">

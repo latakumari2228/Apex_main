@@ -3,7 +3,7 @@
 // Images and videos live in the public/ folder, so '/images/ads/x.webp' means public/images/ads/x.webp.
 
 // Booking link (Calendly or Cal.com). Leave empty to show the placeholder pop-up.
-export const CALENDAR_URL = ""; // e.g. "https://calendly.com/apex/growth-audit"
+export const CALENDAR_URL = "https://calendly.com/apex-consulting-co/strategy-discussion"; // e.g. "https://calendly.com/apex/growth-audit"
 
 // ===== Hero video (VSL) =====
 // src can be EITHER:
@@ -11,7 +11,7 @@ export const CALENDAR_URL = ""; // e.g. "https://calendly.com/apex/growth-audit"
 //   • a file: put it at public/videos/vsl/apex-performance-vsl.mp4 and keep the default below
 // poster: optional cover image for a file, e.g. '/videos/vsl/apex-performance-vsl.jpg'.
 export const VSL = {
-  src: 'https://www.youtube.com/watch?v=MfIRXKUwsPQ',
+  src: 'https://fast.wistia.net/embed/iframe/igbowbx1sw',
   poster: '',
 };
 

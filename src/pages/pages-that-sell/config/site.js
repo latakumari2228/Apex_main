@@ -12,9 +12,9 @@ export const SITE = {
   facebookUrl: 'https://www.facebook.com/apexconsulting.co',
   youtubeUrl: 'https://www.youtube.com/@ecomaditya/featured',
   email: 'Aditya@apex-consulting.co',
-  privacyUrl: 'https://apex-consulting.co/policies/privacy-policy',
-  refundUrl: 'https://apex-consulting.co/policies/refund-policy',
-  termsUrl: 'https://apex-consulting.co/policies/terms-of-service',
+  privacyUrl: '/privacy-policy/',
+  refundUrl: '/refund-policy/',
+  termsUrl: '/terms-of-service/',
   since: '2019',
 
   adSpend: '₹78 Cr+',
@@ -36,7 +36,7 @@ export const SITE = {
 
 // Your Calendly event link, e.g. 'https://calendly.com/your-name/30min'.
 // With a real event link the booking calendar shows inside the Book section.
-export const CALENDAR_URL = 'https://calendly.com/';
+export const CALENDAR_URL = 'https://calendly.com/apex-consulting-co/strategy-discussion';
 
 // The VSL: drop the video file into src/assets/video/ (picked up automatically),
 // or paste a YouTube, Vimeo, Loom or .mp4 link here.

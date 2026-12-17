@@ -102,8 +102,10 @@ export default function initHome() {
     const yt = VSL.src.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
     const vm = VSL.src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     const lm = VSL.src.match(/loom\.com\/(?:share|embed)\/([\w-]+)/);
+    const ws = VSL.src.match(/wistia\.(?:com|net)\/(?:medias|embed\/(?:iframe|medias))\/(\w+)/);
     const embed = yt ? `https://www.youtube.com/embed/${yt[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1${auto ? '&mute=1' : ''}`
-      : vm ? `https://player.vimeo.com/video/${vm[1]}?autoplay=1${auto ? '&muted=1' : ''}` : lm ? `https://www.loom.com/embed/${lm[1]}?autoplay=1${auto ? '&muted=1' : ''}` : '';
+      : vm ? `https://player.vimeo.com/video/${vm[1]}?autoplay=1${auto ? '&muted=1' : ''}` : lm ? `https://www.loom.com/embed/${lm[1]}?autoplay=1${auto ? '&muted=1' : ''}`
+      : ws ? `https://fast.wistia.net/embed/iframe/${ws[1]}?autoPlay=true&playsinline=true${auto ? '&muted=true' : ''}` : '';
     if (embed) {
       if (!$('iframe.vsl-video', v)) {
         const f = document.createElement('iframe');
