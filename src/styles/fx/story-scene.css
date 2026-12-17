@@ -1,0 +1,219 @@
+/* Story scene: dots (.pd), ideas (.idea) and labels (.sl) are created by lib/effects/story.js.
+   Everything else in the section is Tailwind (components/sections/Story.jsx). */
+.scene svg.ln {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene svg.ln g {
+  opacity: 0;
+  transition: opacity 0.6s ease 0.35s;
+}
+.scene svg.ln g.on {
+  opacity: 1;
+}
+.pd {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: #3a4357;
+  border: 1.5px solid transparent;
+  transform: scale(var(--s, 1));
+  opacity: var(--o, 1);
+  transition:
+    left 0.95s cubic-bezier(0.6, 0.05, 0.3, 1) var(--d, 0s),
+    top 0.95s cubic-bezier(0.6, 0.05, 0.3, 1) var(--d, 0s),
+    transform 0.6s,
+    background 0.6s,
+    border-color 0.6s,
+    opacity 0.5s,
+    box-shadow 0.6s;
+  z-index: 2;
+}
+@media (min-width: 901px) {
+  .pd {
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+  }
+}
+.pd.g {
+  background: transparent;
+  border: 1.5px dashed #6b7590;
+}
+.pd.b {
+  background: #4c84ee;
+  box-shadow: 0 0 12px rgba(76, 132, 238, 0.7);
+}
+.pd.l {
+  background: var(--lime);
+  box-shadow: 0 0 18px rgba(198, 255, 61, 0.8);
+}
+.pd.o {
+  background: transparent;
+  border: 1.5px solid #8fb0ff;
+}
+.pd.st {
+  background: transparent;
+  border: 2px solid var(--lime);
+  box-shadow: 0 0 18px rgba(198, 255, 61, 0.6);
+}
+.pd.pulse::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--lime);
+  animation: ripple 2s ease-out infinite;
+}
+@keyframes ripple {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.idea {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  padding: 5px 9px 6px;
+  border-radius: 12px;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  transition:
+    left 0.95s cubic-bezier(0.6, 0.05, 0.3, 1),
+    top 0.95s cubic-bezier(0.6, 0.05, 0.3, 1),
+    opacity 0.5s,
+    transform 0.6s,
+    background 0.5s;
+  z-index: 3;
+}
+@media (min-width: 901px) {
+  .idea {
+    font-size: clamp(16px, 1.6vw, 21px);
+    padding: 7px 12px 8px;
+  }
+}
+.idea.th {
+  border-radius: 999px;
+  background: #fffdf2;
+}
+.idea.dim {
+  opacity: 0;
+  --s: 0.6;
+}
+.idea.sm {
+  font-size: 12.5px;
+  background: #e9eef9;
+}
+@media (min-width: 901px) {
+  .idea.sm {
+    font-size: clamp(13px, 1.2vw, 16px);
+  }
+}
+.sl {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition:
+    opacity 0.5s ease 0.45s,
+    transform 0.6s ease 0.45s;
+  z-index: 4;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: center;
+}
+.sl.on {
+  opacity: 1;
+}
+.sl.tl {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #c9d1e4;
+}
+@media (min-width: 901px) {
+  .sl.tl {
+    font-size: 12.5px;
+  }
+}
+.sl.tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #e5484d;
+  color: #fff;
+}
+@media (min-width: 901px) {
+  .sl.tag {
+    font-size: 12px;
+  }
+}
+.sl.chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 99px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+}
+@media (min-width: 901px) {
+  .sl.chip {
+    font-size: 13px;
+    padding: 5px 11px;
+  }
+}
+.sl.hand {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 26px);
+  color: var(--lime);
+}
+.sl.big {
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #fff;
+  line-height: 1;
+}
+.sl.big small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #98a1b8;
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+.sl.yr {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: #98a1b8;
+}
+.sl.yr.now {
+  color: var(--lime);
+}
+.sl.hb {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 99px;
+}
+@media (min-width: 901px) {
+  .sl.hb {
+    font-size: 12.5px;
+    padding: 4px 10px;
+  }
+}

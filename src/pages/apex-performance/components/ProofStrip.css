@@ -1,0 +1,9 @@
+/* Shark Tank photos under "We don't bring it up much. (We just did.)" */
+.pb-photos{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1040px;margin:26px auto 0}
+.pb-photo{margin:0}
+.pb-photo img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:22px;background:#111522;border:1px solid rgba(255,255,255,.08)}
+.pb-photo figcaption{margin-top:10px;text-align:center;color:var(--slate2);font-size:13.5px}
+@media(max-width:700px){
+  .pb-photos{grid-template-columns:1fr;gap:16px;margin-top:20px}
+  .pb-photo img{border-radius:16px}
+}

@@ -1,0 +1,80 @@
+/* Data loop: the 5 step buttons and the step text are created by lib/effects/loop.js. */
+.st2 {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30%;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  border-radius: 16px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+  min-height: 44px;
+}
+@media (min-width: 601px) {
+  .st2 {
+    width: clamp(96px, 26%, 140px);
+    padding: 10px 10px 9px;
+  }
+}
+.st2 b {
+  display: block;
+  font-size: 12px;
+  line-height: 1.2;
+}
+@media (min-width: 601px) {
+  .st2 b {
+    font-size: 13.5px;
+  }
+}
+.st2 small {
+  display: none;
+  font-size: 11.5px;
+  color: var(--slate);
+  margin-top: 2px;
+}
+@media (min-width: 601px) {
+  .st2 small {
+    display: block;
+  }
+}
+.st2 .n {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--hc);
+  font-weight: 500;
+}
+.st2[aria-pressed="true"] {
+  border-color: var(--hc);
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 16px 34px -14px var(--hc);
+}
+.lptx .who {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 99px;
+}
+.lptx h3 {
+  font-size: clamp(26px, 2.8vw, 36px);
+  letter-spacing: -0.025em;
+  margin-top: 14px;
+  line-height: 1.1;
+}
+.lptx p {
+  color: var(--slate);
+  font-size: 18px;
+  margin-top: 14px;
+  max-width: 46ch;
+}
+.lptx .sw {
+  animation: fade 0.45s ease both;
+}

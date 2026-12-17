@@ -1,0 +1,13 @@
+// Site settings. Change these two things before going live.
+
+// Your Calendly or Cal.com link. Every "Book" button opens the booking pop-up,
+// and its "Open the calendar" button goes here. Leave empty to keep the placeholder.
+export const CALENDAR_URL = 'https://calendly.com/apex-consulting-co/strategy-discussion'; // same calendar as hookhouse.in
+
+// The three houses' landing pages (used in the top bar, hero panel, houses section and footer).
+export const LINKS = {
+  apex: '/apex-performance/', // page in this project: src/pages/apex-performance/
+  hook: 'https://hookhouse.in/', // live Hook House site
+  hookOnboarding: 'https://hookhouse.in/onboarding/', // live Hook House client onboarding form
+  pts: '/pages-that-sell/', // page in this project: src/pages/pages-that-sell/
+};

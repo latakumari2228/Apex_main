@@ -1,0 +1,19 @@
+/*
+  Styles, in cascade order.
+  1. Tailwind base + components
+  2. base.css: design tokens (CSS variables), type, keyword system (.k .m .x .c), buttons
+  3. One file per section, in page order (same rules as the original design)
+  4. Tailwind utilities last, so a utility class in JSX always wins
+*/
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+
+
+@import './styles/base.css';
+@import './styles/fx/hero-live.css';
+@import './styles/fx/story-scene.css';
+@import './styles/fx/problem-chat.css';
+@import './styles/fx/loop-steps.css';
+@import './styles/fx/range-slider.css';
+
+@import 'tailwindcss/utilities';
