@@ -426,3 +426,8 @@ p{margin:0;font-size:17px;line-height:1.6}
 
 /* The bottom glow stays inside its section (it used to add a white strip under the footer). */
 .glow-b{overflow:clip}
+
+/* FAQ search: no black box on the input; show focus on the whole pill instead */
+.search input:focus,.search input:focus-visible{outline:0;box-shadow:none}
+.search input::-webkit-search-decoration,.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.search:focus-within{border-color:#255DC8;box-shadow:0 0 0 3px rgba(37,93,200,.15)}

@@ -976,3 +976,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 /* Hero video (VSL) once a file is set in data.js */
 .vsl .vsl-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:5;border:0;border-radius:inherit}
 .vsl.playing .play,.vsl.playing .meta,.vsl.playing .top-l,.vsl.playing .note{display:none}
+
+/* Brand logos: show their real colors (no grey filter) */
+.lg img,.rl img,.lc img{filter:none;opacity:1}
