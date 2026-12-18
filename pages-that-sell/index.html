@@ -27,6 +27,15 @@
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1EFHXY57KS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1EFHXY57KS');
+</script>
+<!-- End Google tag -->
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -42,8 +51,8 @@ fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
 <script>
-// Meta Pixel Lead: once per page view, when a booking button (Book a call / Book my free audit) or a Calendly link is clicked.
-(function(){var sent=false;document.addEventListener('click',function(e){if(sent||!window.fbq||!e.target||!e.target.closest)return;if(e.target.closest('.book,[data-book],a[href*="calendly.com"]')){sent=true;window.fbq('track','Lead');}},true);})();
+// Meta Pixel Lead + GA4 generate_lead: once per page view, when a booking button (Book a call / Book my free audit) or a Calendly link is clicked.
+(function(){var sent=false;document.addEventListener('click',function(e){if(sent||!e.target||!e.target.closest)return;if(e.target.closest('.book,[data-book],a[href*="calendly.com"]')){sent=true;if(window.fbq)window.fbq('track','Lead');if(window.gtag)window.gtag('event','generate_lead');}},true);})();
 </script>
   </head>
   <body>
