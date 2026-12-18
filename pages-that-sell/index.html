@@ -27,8 +27,31 @@
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '9966490873459978');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<script>
+// Meta Pixel Lead: once per page view, when a booking button (Book a call / Book my free audit) or a Calendly link is clicked.
+(function(){var sent=false;document.addEventListener('click',function(e){if(sent||!window.fbq||!e.target||!e.target.closest)return;if(e.target.closest('.book,[data-book],a[href*="calendly.com"]')){sent=true;window.fbq('track','Lead');}},true);})();
+</script>
   </head>
   <body>
+<!-- Meta Pixel Code (noscript) -->
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=9966490873459978&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/pages/pages-that-sell/main.jsx"></script>
   </body>
