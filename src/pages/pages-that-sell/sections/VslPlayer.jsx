@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { VIDEO } from '../config/site.js';
 import { VIDEO_FILE, VSL_POSTER } from '../assets/index.js';
 import { toEmbedUrl } from '../lib/links.js';
@@ -13,9 +13,31 @@ const HAS_VIDEO = !!(EMBED || FILE);
 export default function VslPlayer({ onMinutes }) {
   const [playing, setPlaying] = useState(HAS_VIDEO);
   const has = HAS_VIDEO;
+  const coverRef = useRef(null);
+  // The YouTube player sizes itself once, when it loads. Loading it while the frame is off-screen or
+  // still settling (mobile) leaves the video as a small box in the corner, so wait until the frame
+  // is near the viewport and has its real size.
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = coverRef.current;
+    if (!el || ready) return;
+    if (typeof IntersectionObserver === 'undefined') { setReady(true); return; }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && el.getBoundingClientRect().width > 0) {
+          requestAnimationFrame(() => setReady(true));
+          io.disconnect();
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ready]);
 
   return (
-    <div className="vsl-cover" style={{ overflow: 'hidden' }}>
+    <div className="vsl-cover" ref={coverRef} style={{ overflow: 'hidden' }}>
       {FILE && !playing && (
         <video
           src={`${FILE}#t=0.5`}
@@ -28,8 +50,11 @@ export default function VslPlayer({ onMinutes }) {
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.55 }}
         />
       )}
-      {playing && EMBED && (
+      {playing && EMBED && ready && (
         <iframe
+          className="vsl-media"
+          width="1280"
+          height="720"
           src={`${EMBED}${EMBED.includes('?') ? '&' : '?'}autoplay=1&mute=1&playsinline=1&muted=1`}
           title="Pages That Sell video"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"

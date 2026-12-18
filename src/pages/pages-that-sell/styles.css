@@ -95,6 +95,7 @@ p{margin:0;font-size:17px;line-height:1.6}
 .vsl-cover{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 120% at 20% 10%,#3C7BF0 0%,#255DC8 45%,#14306E 100%);display:grid;place-items:center}
 .play{appearance:none;border:0;width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 20px 50px -10px rgba(0,0,0,.45);transition:transform .25s}
 .play:hover{transform:scale(1.05)}
+.vsl-cover>iframe,.vsl-cover>video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none;display:block}
 .vsl-ph{position:absolute;left:24px;bottom:22px;font:500 13px 'JetBrains Mono',monospace;color:rgba(255,255,255,.85)}
 .logos-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .lh{position:relative;height:150px;border-radius:18px;padding:1.5px;background:linear-gradient(135deg,#255DC8,#7C5CFF)}
