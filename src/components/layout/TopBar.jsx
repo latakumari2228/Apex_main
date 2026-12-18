@@ -67,7 +67,9 @@ export default function TopBar() {
         className="[position:fixed] inset-x-0 top-[68px] z-[59] hidden border-b border-line-dark bg-ink px-[18px] pb-[22px] pt-3 text-white [&.open]:grid [&.open]:animate-[fade_.25s_ease] [&.open]:gap-1 [&>a:not(.btn)]:border-b [&>a:not(.btn)]:border-line-dark [&>a:not(.btn)]:px-1 [&>a:not(.btn)]:py-3 [&>a:not(.btn)]:text-[17px] [&>a:not(.btn)]:no-underline">
         <a href="#story">Our story</a>
         <a href="#houses">The houses</a>
+        <a href={LINKS.apex}>Apex Performance</a>
         <a href={LINKS.hook} target="_blank" rel="noopener">Hook House ↗</a>
+        <a href={LINKS.pts}>Pages That Sell</a>
         <a href="#work">Work</a>
         <a href="#finder">Find your team</a>
         <a href="#founder">Founder</a>{' '}
