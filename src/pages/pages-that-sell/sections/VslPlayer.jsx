@@ -36,6 +36,26 @@ export default function VslPlayer({ onMinutes }) {
     return () => io.disconnect();
   }, [ready]);
 
+  // Reload the player if the frame changes width a lot after it loaded (phone rotation, desktop ->
+  // mobile view), otherwise it keeps its old layout as a small box in the corner.
+  const [reloadKey, setReloadKey] = useState(0);
+  useEffect(() => {
+    const el = coverRef.current;
+    if (!el || !ready || typeof ResizeObserver === 'undefined') return;
+    let lastW = el.clientWidth, tm;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(tm);
+      tm = setTimeout(() => {
+        const w = el.clientWidth;
+        if (!w || Math.abs(w - lastW) < 80) return;
+        lastW = w;
+        setReloadKey((k) => k + 1);
+      }, 300);
+    });
+    ro.observe(el);
+    return () => { ro.disconnect(); clearTimeout(tm); };
+  }, [ready]);
+
   return (
     <div className="vsl-cover" ref={coverRef} style={{ overflow: 'hidden' }}>
       {FILE && !playing && (
@@ -52,6 +72,7 @@ export default function VslPlayer({ onMinutes }) {
       )}
       {playing && EMBED && ready && (
         <iframe
+          key={reloadKey}
           className="vsl-media"
           width="1280"
           height="720"

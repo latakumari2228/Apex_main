@@ -113,6 +113,21 @@ export default function initHome() {
         f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true;
         v.appendChild(f);
         setTimeout(() => $('#heroBtn').classList.add('nudge'), 60000);
+        // The player lays itself out once, for the size it loaded at. If the frame later changes width a
+        // lot (phone rotation, desktop -> mobile view) it stays a small box in the corner, so reload it.
+        if (typeof ResizeObserver !== 'undefined') {
+          let lastW = v.clientWidth, tm;
+          new ResizeObserver(() => {
+            clearTimeout(tm);
+            tm = setTimeout(() => {
+              const w = v.clientWidth;
+              if (!w || Math.abs(w - lastW) < 80) return;
+              lastW = w;
+              const cur = $('iframe.vsl-video', v);
+              if (cur) cur.src = cur.src;
+            }, 300);
+          }).observe(v);
+        }
       }
       v.classList.add('playing');
       return;
