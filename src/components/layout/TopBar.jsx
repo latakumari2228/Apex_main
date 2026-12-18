@@ -8,7 +8,7 @@ import initTopBar from '../../lib/effects/topbar.js';
 const navLink = 'rounded-[10px] px-3 py-2.5 text-[15px] text-haze no-underline transition-colors hover:bg-white/[.06] hover:text-white';
 const HOUSES = [
   { href: LINKS.apex, dot: 'bg-blue', name: 'Apex Performance', line: 'Meta ads, retention and growth plans' },
-  { href: LINKS.hook, dot: 'bg-hh', name: 'Hook House', line: 'UGC and influencer marketing' },
+  { href: LINKS.hook, ext: true, dot: 'bg-hh', name: 'Hook House', line: 'UGC and influencer marketing' },
   { href: LINKS.pts, dot: 'bg-lime shadow-[inset_0_0_0_1px_#9BC92A]', name: 'Pages That Sell', line: 'Websites and landing pages' },
 ];
 
@@ -37,7 +37,7 @@ export default function TopBar() {
               <div id="ddp"
                 className="absolute left-0 top-[calc(100%+8px)] hidden w-[330px] rounded-[18px] bg-white p-2 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,.5)] group-[.open]:block group-[.open]:animate-[fade_.25s_ease]">
                 {HOUSES.map((h) => (
-                  <a key={h.name} href={h.href} target="_blank" rel="noopener"
+                  <a key={h.name} href={h.href} {...(h.ext ? { target: '_blank', rel: 'noopener' } : {})}
                     className="grid grid-cols-[12px_minmax(0,1fr)] items-start gap-3 rounded-xl px-3.5 py-3 no-underline hover:bg-mist">
                     <i className={`mt-[7px] h-2.5 w-2.5 rounded-full ${h.dot}`}></i>
                     <span>

@@ -1,5 +1,6 @@
 // 8. Finder: revenue slider + needs -> which houses to start with.
 // Tailwind, mobile-first (one column on phones, two from 901px). Slider thumb/track: styles/fx/range-slider.css.
+import { LINKS } from '../../config/site.js';
 import { useOnce } from '../../hooks/useOnce.js';
 import initFinder from '../../lib/effects/finder.js';
 
@@ -69,8 +70,9 @@ export default function Finder() {
           <div aria-live="polite">
             <h3 id="fdh" className="!text-[clamp(22px,2.2vw,28px)] !leading-[1.2] !tracking-[-.02em]"></h3>
             <div className="mt-[18px] grid gap-2.5">
-              <div
-                className="htc grid grid-cols-[14px_minmax(0,1fr)] gap-3 rounded-[18px] border-[1.5px] border-line px-4 py-3.5 opacity-[.42] transition-[opacity,border-color,background] duration-[350ms] [&.on]:border-[var(--dc2)] [&.on]:bg-[var(--bgc)] [&.on]:opacity-100 [&>i]:mt-1.5 [&>i]:h-3 [&>i]:w-3 [&>i]:rounded-full [&>i]:bg-[var(--dc)] [&_b]:text-[16px] [&_ul]:m-0 [&_ul]:mt-1 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-[3px] [&_ul]:p-0 [&_ul]:text-[14.5px] [&_ul]:text-slate [&_li]:before:text-[var(--dc2)] [&_li]:before:content-['→_'] [&_.skip]:text-[14px] [&_.skip]:text-slate"
+              <a
+                href={LINKS.apex}
+                className="htc no-underline grid grid-cols-[14px_minmax(0,1fr)] gap-3 rounded-[18px] border-[1.5px] border-line px-4 py-3.5 opacity-[.42] transition-[opacity,border-color,background] duration-[350ms] [&.on]:border-[var(--dc2)] [&.on]:bg-[var(--bgc)] [&.on]:opacity-100 [&>i]:mt-1.5 [&>i]:h-3 [&>i]:w-3 [&>i]:rounded-full [&>i]:bg-[var(--dc)] [&_b]:text-[16px] [&_ul]:m-0 [&_ul]:mt-1 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-[3px] [&_ul]:p-0 [&_ul]:text-[14.5px] [&_ul]:text-slate [&_li]:before:text-[var(--dc2)] [&_li]:before:content-['→_'] [&_.skip]:text-[14px] [&_.skip]:text-slate"
                 id="hc0"
                 style={{ '--dc': '#255DC8', '--dc2': '#255DC8', '--bgc': '#F3F7FF' }}
               >
@@ -79,9 +81,12 @@ export default function Finder() {
                   <b>Apex Performance</b>
                   <ul></ul>
                 </div>
-              </div>
-              <div
-                className="htc grid grid-cols-[14px_minmax(0,1fr)] gap-3 rounded-[18px] border-[1.5px] border-line px-4 py-3.5 opacity-[.42] transition-[opacity,border-color,background] duration-[350ms] [&.on]:border-[var(--dc2)] [&.on]:bg-[var(--bgc)] [&.on]:opacity-100 [&>i]:mt-1.5 [&>i]:h-3 [&>i]:w-3 [&>i]:rounded-full [&>i]:bg-[var(--dc)] [&_b]:text-[16px] [&_ul]:m-0 [&_ul]:mt-1 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-[3px] [&_ul]:p-0 [&_ul]:text-[14.5px] [&_ul]:text-slate [&_li]:before:text-[var(--dc2)] [&_li]:before:content-['→_'] [&_.skip]:text-[14px] [&_.skip]:text-slate"
+              </a>
+              <a
+                href={LINKS.hook}
+                target="_blank"
+                rel="noopener"
+                className="htc no-underline grid grid-cols-[14px_minmax(0,1fr)] gap-3 rounded-[18px] border-[1.5px] border-line px-4 py-3.5 opacity-[.42] transition-[opacity,border-color,background] duration-[350ms] [&.on]:border-[var(--dc2)] [&.on]:bg-[var(--bgc)] [&.on]:opacity-100 [&>i]:mt-1.5 [&>i]:h-3 [&>i]:w-3 [&>i]:rounded-full [&>i]:bg-[var(--dc)] [&_b]:text-[16px] [&_ul]:m-0 [&_ul]:mt-1 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-[3px] [&_ul]:p-0 [&_ul]:text-[14.5px] [&_ul]:text-slate [&_li]:before:text-[var(--dc2)] [&_li]:before:content-['→_'] [&_.skip]:text-[14px] [&_.skip]:text-slate"
                 id="hc1"
                 style={{ '--dc': '#FF5A36', '--dc2': '#FF5A36', '--bgc': '#FFF5F2' }}
               >
@@ -90,9 +95,10 @@ export default function Finder() {
                   <b>Hook House</b>
                   <ul></ul>
                 </div>
-              </div>
-              <div
-                className="htc grid grid-cols-[14px_minmax(0,1fr)] gap-3 rounded-[18px] border-[1.5px] border-line px-4 py-3.5 opacity-[.42] transition-[opacity,border-color,background] duration-[350ms] [&.on]:border-[var(--dc2)] [&.on]:bg-[var(--bgc)] [&.on]:opacity-100 [&>i]:mt-1.5 [&>i]:h-3 [&>i]:w-3 [&>i]:rounded-full [&>i]:bg-[var(--dc)] [&_b]:text-[16px] [&_ul]:m-0 [&_ul]:mt-1 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-[3px] [&_ul]:p-0 [&_ul]:text-[14.5px] [&_ul]:text-slate [&_li]:before:text-[var(--dc2)] [&_li]:before:content-['→_'] [&_.skip]:text-[14px] [&_.skip]:text-slate"
+              </a>
+              <a
+                href={LINKS.pts}
+                className="htc no-underline grid grid-cols-[14px_minmax(0,1fr)] gap-3 rounded-[18px] border-[1.5px] border-line px-4 py-3.5 opacity-[.42] transition-[opacity,border-color,background] duration-[350ms] [&.on]:border-[var(--dc2)] [&.on]:bg-[var(--bgc)] [&.on]:opacity-100 [&>i]:mt-1.5 [&>i]:h-3 [&>i]:w-3 [&>i]:rounded-full [&>i]:bg-[var(--dc)] [&_b]:text-[16px] [&_ul]:m-0 [&_ul]:mt-1 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-[3px] [&_ul]:p-0 [&_ul]:text-[14.5px] [&_ul]:text-slate [&_li]:before:text-[var(--dc2)] [&_li]:before:content-['→_'] [&_.skip]:text-[14px] [&_.skip]:text-slate"
                 id="hc2"
                 style={{ '--dc': '#C6FF3D', '--dc2': '#5E8E10', '--bgc': '#F8FFE8' }}
               >
@@ -101,7 +107,7 @@ export default function Finder() {
                   <b>Pages That Sell</b>
                   <ul></ul>
                 </div>
-              </div>
+              </a>
             </div>
             <a className="btn book mt-[22px]" id="fdBtn" href="#book">
               Book my audit <span className="ar">→</span>
