@@ -1,4 +1,5 @@
 node_modules
 dist
+dist-ssr
 .DS_Store
 public/videos/reels/Apex_main.mp4

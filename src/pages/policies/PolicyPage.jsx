@@ -34,7 +34,7 @@ export default function PolicyPage({ slug }) {
         <article className="pol-body" dangerouslySetInnerHTML={{ __html: policy.html }} />
       </main>
       <footer className="pol-foot">
-        <div className="pol-wrap">© {new Date().getFullYear()} Apex Consulting</div>
+        <div className="pol-wrap" suppressHydrationWarning>© {new Date().getFullYear()} Apex Consulting</div>
       </footer>
     </>
   );
