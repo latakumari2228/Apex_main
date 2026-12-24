@@ -48,7 +48,9 @@ export default function TopBar() {
                 ))}
               </div>
             </div>
-            <a className={navLink} href="#work">Work</a> <a className={navLink} href="#finder">Find your team</a>{' '}
+            <a className={navLink} href="#work">Work</a>{' '}
+            <a className={navLink} href={LINKS.hookOnboarding} target="_blank" rel="noopener">Onboarding</a>{' '}
+            <a className={navLink} href="#finder">Find your team</a>{' '}
             <a className={navLink} href="#founder">Founder</a>
           </nav>
           <span className="flex-1"></span>
@@ -71,6 +73,7 @@ export default function TopBar() {
         <a href={LINKS.hook} target="_blank" rel="noopener">Hook House ↗</a>
         <a href={LINKS.pts}>Pages That Sell</a>
         <a href="#work">Work</a>
+        <a href={LINKS.hookOnboarding} target="_blank" rel="noopener">Onboarding ↗</a>
         <a href="#finder">Find your team</a>
         <a href="#founder">Founder</a>{' '}
         <a className="btn book mt-3 justify-center" href="#book">

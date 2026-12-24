@@ -8,6 +8,7 @@ export const CALENDAR_URL = 'https://calendly.com/apex-consulting-co/strategy-di
 export const LINKS = {
   apex: '/apex-performance/', // page in this project: src/pages/apex-performance/
   hook: 'https://hookhouse.in',
+  hookOnboarding: 'https://hookhouse.in/onboarding/', // client onboarding form (top bar + footer)
   pts: '/pages-that-sell/', // page in this project: src/pages/pages-that-sell/
 };
 
