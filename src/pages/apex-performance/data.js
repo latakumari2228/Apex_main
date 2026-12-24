@@ -30,16 +30,16 @@ export const FEED = [
 ];
 
 export const STORIES = [
-  { src: '/images/stories/01-aureva-jewels-3.jpg', video: '/videos/reels/01-aureva-jewels-3.mp4', brand: 'Aureva Jewels', note: 'Model showcase · Jewellery' },
-  { src: '/images/stories/02-versaga-9.jpg', video: '/videos/reels/02-versaga-9.mp4', brand: 'Versaga', note: 'Skit · Fragrance' },
-  { src: '/images/stories/03-white-chalk-1.jpg', video: '/videos/reels/03-white-chalk-1.mp4', brand: 'White Chalk', note: 'Lookbook · Fashion' },
-  { src: '/images/stories/04-g-6.jpg', video: '/videos/reels/04-g-6.mp4', brand: '[Brand]', note: 'Outfit styling · Fashion' },
-  { src: '/images/stories/05-video-2889.jpg', video: '/videos/reels/05-video-2889.mp4', brand: 'Wabi Sabi', note: 'Lookbook · Fashion' },
-  { src: '/images/stories/06-video-44569.jpg', video: '/videos/reels/06-video-44569.mp4', brand: 'Laani', note: 'Unboxing · Fashion' },
-  { src: '/images/stories/07-video-70091.jpg', video: '/videos/reels/07-video-70091.mp4', brand: '[Brand]', note: 'Lookbook · Fashion' },
-  { src: '/images/stories/08-video-94867.jpg', video: '/videos/reels/08-video-94867.mp4', brand: 'Nuuk', note: 'Product demo · Home' },
-  { src: '/images/stories/09-video-93978.jpg', video: '/videos/reels/09-video-93978.mp4', brand: '[Brand]', note: 'Street interview · D2C' },
-  { src: '/images/stories/10-video-55256.jpg', video: '/videos/reels/10-video-55256.mp4', brand: '[Brand]', note: 'UGC · Lifestyle' }
+  { src: '/images/reels/01-aureva-jewels-3.webp', video: '/videos/reels/01-aureva-jewels-3.mp4', brand: 'Aureva Jewels', note: 'Model showcase · Jewellery' },
+  { src: '/images/reels/02-versaga-9.webp', video: '/videos/reels/02-versaga-9.mp4', brand: 'Versaga', note: 'Skit · Fragrance' },
+  { src: '/images/reels/03-white-chalk-1.webp', video: '/videos/reels/03-white-chalk-1.mp4', brand: 'White Chalk', note: 'Lookbook · Fashion' },
+  { src: '/images/reels/04-g-6.webp', video: '/videos/reels/04-g-6.mp4', brand: '[Brand]', note: 'Outfit styling · Fashion' },
+  { src: '/images/reels/05-video-2889.webp', video: '/videos/reels/05-video-2889.mp4', brand: 'Wabi Sabi', note: 'Lookbook · Fashion' },
+  { src: '/images/reels/06-video-44569.webp', video: '/videos/reels/06-video-44569.mp4', brand: 'Laani', note: 'Unboxing · Fashion' },
+  { src: '/images/reels/07-video-70091.webp', video: '/videos/reels/07-video-70091.mp4', brand: '[Brand]', note: 'Lookbook · Fashion' },
+  { src: '/images/reels/08-video-94867.webp', video: '/videos/reels/08-video-94867.mp4', brand: 'Nuuk', note: 'Product demo · Home' },
+  { src: '/images/reels/09-video-93978.webp', video: '/videos/reels/09-video-93978.mp4', brand: '[Brand]', note: 'Street interview · D2C' },
+  { src: '/images/reels/10-video-55256.webp', video: '/videos/reels/10-video-55256.mp4', brand: '[Brand]', note: 'UGC · Lifestyle' }
 ];
 
 // ===== Shark Tank photos: add 3 photos per brand (file or link). Leave '' to show a placeholder.

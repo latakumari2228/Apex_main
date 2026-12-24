@@ -147,7 +147,10 @@ export default function initHome() {
     vid.play().catch(() => {});
   };
   $('#play').addEventListener('click', () => startVsl(false));
-  startVsl(true);
+  // The autoplaying player (several MB) starts once the page itself has loaded, so it doesn't compete
+  // with the first paint. A click on play before then starts it straight away (startVsl reuses it).
+  const autoStart = () => { if (!$('#vsl').classList.contains('playing')) startVsl(true); };
+  if (document.readyState === 'complete') autoStart(); else addEventListener('load', autoStart, { once: true });
 
   // Results tabs
   const tabs = $$('.tab'), panels = $$('.rp');
@@ -301,7 +304,8 @@ export default function initHome() {
     slides.forEach((x, j) => x.classList.toggle('on', j === si));
     bars.forEach((b, j) => { b.classList.toggle('done', j < si); $('b', b).style.width = j < si ? '100%' : '0'; });
     const it = STORIES[si];
-    const v = curVid(); if (v) { v.preload = 'auto'; v.muted = sMuted; try { v.currentTime = 0; } catch (e) {} }
+    // Buffer the whole reel only once the player is on screen; play() loads it then.
+    const v = curVid(); if (v) { if (sInView) v.preload = 'auto'; v.muted = sMuted; try { v.currentTime = 0; } catch (e) {} }
     $('#sBrand').textContent = it.brand; $('#sAv').textContent = (it.brand.replace(/[^A-Za-z]/g, '')[0] || 'B').toUpperCase();
     $('#sCount').textContent = pad(si + 1) + ' / ' + pad(STORIES.length); $('#sNote').textContent = it.note;
     const pi = (si - 1 + STORIES.length) % STORIES.length, ni = (si + 1) % STORIES.length;
