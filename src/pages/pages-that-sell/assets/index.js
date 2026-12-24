@@ -25,10 +25,21 @@ const fileSlug = (path) =>
 
 const brandFiles = import.meta.glob('../../../shared/assets/images/brands/*.{webp,png,jpg,jpeg,svg}', { eager: true, import: 'default' });
 
+// Half-size copies (320px wide) in brands/320/ for the small logo tiles and for phones; the browser picks one via srcset.
+const smallFiles = import.meta.glob('../../../shared/assets/images/brands/320/*.webp', { eager: true, import: 'default' });
+const smallOf = (path) => smallFiles[path.replace(/\/([^/]+)$/, '/320/$1')] || null;
+
 export const BRANDS = Object.keys(brandFiles)
   .filter((path) => /^\d{1,3}-/.test(path.split('/').pop()))
   .sort()
-  .map((path) => ({ name: BRAND_NAMES[fileSlug(path)] || titleCase(fileSlug(path)), src: brandFiles[path] }));
+  .map((path) => {
+    const small = smallOf(path);
+    return {
+      name: BRAND_NAMES[fileSlug(path)] || titleCase(fileSlug(path)),
+      src: brandFiles[path],
+      srcSet: small ? `${small} 320w, ${brandFiles[path]} 640w` : undefined,
+    };
+  });
 
 export const HERO_BRANDS = BRANDS.slice(0, 3);
 export const WALL_BRANDS = BRANDS.slice(3);

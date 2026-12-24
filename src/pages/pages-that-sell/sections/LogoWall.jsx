@@ -43,7 +43,7 @@ export default function LogoWall({ v }) {
               <div className="lh" key={b.name}>
                 <span className="tag">Hero brand</span>
                 <div>
-                  <img loading="lazy" decoding="async" src={b.src} alt={b.name} className="logo-img logo-img-hero" />
+                  <img loading="lazy" decoding="async" src={b.src} srcSet={b.srcSet} sizes="(max-width: 700px) 125px, 171px" width="640" height="360" alt={b.name} className="logo-img logo-img-hero" />
                 </div>
               </div>
             ))}
@@ -51,7 +51,7 @@ export default function LogoWall({ v }) {
           <div className="logos-sm rv">
             {WALL_BRANDS.map((b) => (
               <div className="ls" key={b.name}>
-                <img src={b.src} alt={b.name} loading="lazy" className="logo-img" />
+                <img src={b.src} srcSet={b.srcSet} sizes="114px" width="640" height="360" alt={b.name} loading="lazy" decoding="async" className="logo-img" />
               </div>
             ))}
           </div>

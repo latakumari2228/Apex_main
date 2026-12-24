@@ -18,8 +18,8 @@ export default function Comparison({ v }) {
             {"You've got options. "}
             <span className="it">We've seen all of them.</span>
           </h2>
-          <div className="cmp" role="table" aria-label="Comparison of freelancer, big agency and Pages That Sell">
-            <div className="cmp-col cmp-labels" role="rowgroup">
+          <div className="cmp" role="group" aria-label="Comparison of freelancer, big agency and Pages That Sell">
+            <div className="cmp-col cmp-labels">
               <div className="cmp-cell cmp-head" />
               <div className="cmp-cell">Price</div>
               <div className="cmp-cell">Looks like</div>

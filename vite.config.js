@@ -10,6 +10,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   build: {
+    // The small logo copies (brands/320/) are srcset candidates: keep them as files so a page
+    // never carries both sizes inside its JavaScript. Everything else keeps Vite's default.
+    assetsInlineLimit: (file) => (/[\\/]brands[\\/]320[\\/]/.test(file) ? false : undefined),
     rollupOptions: {
       input: {
         home: resolve(__dirname, 'index.html'),
