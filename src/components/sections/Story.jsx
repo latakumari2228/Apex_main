@@ -29,7 +29,7 @@ export default function Story() {
         </div>
       </div>
       <div id="scroller" className="relative h-[560vh] lg:h-[520vh]">
-        <div className="[position:sticky] top-0 mx-auto grid h-screen h-[100svh] max-w-wrap grid-cols-1 grid-rows-[auto_minmax(0,1fr)] items-start gap-3.5 px-4 pb-4 pt-[76px] lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:grid-rows-none lg:items-center lg:gap-14 lg:px-[max(5vw,18px)] lg:pb-9 lg:pt-[84px]">
+        <div className="[position:sticky] top-0 mx-auto grid h-screen supports-[height:100svh]:h-svh max-w-wrap grid-cols-1 grid-rows-[auto_minmax(0,1fr)] items-start gap-3.5 px-4 pb-4 pt-[76px] lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:grid-rows-none lg:items-center lg:gap-14 lg:px-[max(5vw,18px)] lg:pb-9 lg:pt-[84px]">
           <div id="caps" className="relative h-full min-h-0 [&_.cap>p]:mt-2 [&_.cap>p]:max-w-[44ch] [&_.cap>p]:text-[15.5px] [&_.cap>p]:text-slate [&_.cap>p_b]:font-semibold [&_.cap>p_b]:text-ink [&_.cap>h3]:mt-1.5 [&_.cap>h3]:text-[25px] [&_.cap>h3]:leading-[1.05] [&_.cap>h3]:tracking-[-.03em] lg:h-auto lg:min-h-[400px] lg:[&_.cap>h3]:mt-2.5 lg:[&_.cap>h3]:text-[clamp(28px,3.2vw,44px)] lg:[&_.cap>p]:mt-4 lg:[&_.cap>p]:text-[clamp(17px,1.4vw,19px)]">
             <div className="cap absolute inset-x-0 top-0 pointer-events-none translate-y-6 opacity-0 [transition:opacity_.55s_ease,transform_.7s_cubic-bezier(.2,.7,.2,1)] [&.on]:pointer-events-auto [&.on]:translate-y-0 [&.on]:opacity-100 on">
               <span className="flex items-center gap-2.5 font-mono text-[13px] text-blue [&>i]:h-px [&>i]:flex-[0_0_28px] [&>i]:bg-current [&>i]:opacity-50">

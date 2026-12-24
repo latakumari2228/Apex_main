@@ -10,11 +10,16 @@ export default function initStory() {
   const labs = LABELS.map(([t, c, x, y, ch]) => { const d = document.createElement('span'); d.className = 'sl ' + c; d.innerHTML = t; d.style.left = x + '%'; d.style.top = y + '%'; d.dataset.ch = ch.join(','); scene.appendChild(d); return d; });
   const hb = labs.filter(l => l.classList.contains('hb'));
   [['#255DC8', '#fff'], ['#FF5A36', '#fff'], ['#C6FF3D', '#0B0D12']].forEach(([bg, fg], i) => { hb[i].style.background = bg; hb[i].style.color = fg; });
-  const setDot = (d, x, y, cls, s = 1, o = 1) => { d.style.left = x + '%'; d.style.top = y + '%'; d.className = 'pd ' + cls; d.style.setProperty('--s', s); d.style.setProperty('--o', o); };
-  const setIdea = (el, x, y, cls) => { el.style.left = x + '%'; el.style.top = y + '%'; el.className = 'idea ' + cls; };
+  // Positions go into --x/--y (px) and are applied with translate3d, so the move runs on the
+  // compositor instead of re-laying out every dot each frame (left/top animation was the mobile jank).
+  let W = 0, H = 0;
+  const pos = (el, x, y) => { el.style.setProperty('--x', (x * W / 100).toFixed(1) + 'px'); el.style.setProperty('--y', (y * H / 100).toFixed(1) + 'px'); };
+  const setDot = (d, x, y, cls, s = 1, o = 1) => { pos(d, x, y); d.className = 'pd ' + cls; d.style.setProperty('--s', s); d.style.setProperty('--o', o); };
+  const setIdea = (el, x, y, cls) => { pos(el, x, y); el.className = 'idea ' + cls; };
   let ch = -1;
   const layout = c => {
-    const W = scene.clientWidth, H = scene.clientHeight, ar = W / H; // keep circles round
+    W = scene.clientWidth; H = scene.clientHeight;
+    const ar = W / H; // keep circles round
     const narrow = W < 520;
     let lines = '';
     const X = v => (v * W / 100).toFixed(1), Y = v => (v * H / 100).toFixed(1);
@@ -70,16 +75,35 @@ export default function initStory() {
     sln.querySelector('g') && sln.querySelector('g').classList.remove('on');
     setTimeout(() => layout(c), sln.innerHTML ? 120 : 0);
   };
+  let raf = 0, visible = true;
   const storyUpd = () => {
+    raf = 0;
     const r = scroller.getBoundingClientRect(), span = r.height - innerHeight;
     const p = Math.max(0, Math.min(0.999, -r.top / span));
     setCh(Math.floor(p * 5));
   };
+  const onScroll = () => { if (visible && !raf) raf = requestAnimationFrame(storyUpd); };
   railB.forEach((b, i) => b.addEventListener('click', () => {
     const span = scroller.offsetHeight - innerHeight;
     scrollTo({ top: scroller.getBoundingClientRect().top + scrollY + span * (i + .5) / 5, behavior: reduce ? 'auto' : 'smooth' });
   }));
-  addEventListener('scroll', storyUpd, { passive: true });
-  new ResizeObserver(() => { const c = ch; ch = -1; setCh(c < 0 ? 0 : c); }).observe(scene);
+  addEventListener('scroll', onScroll, { passive: true });
+  // Off-screen: skip scroll work and pause the looping ripple.
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    scene.classList.toggle('paused', !visible);
+    if (visible) onScroll();
+  }).observe(scroller);
+  // Re-layout only when the scene really changes size.
+  let lw = scene.clientWidth, lh = scene.clientHeight;
+  new ResizeObserver(() => {
+    const w = scene.clientWidth, h = scene.clientHeight;
+    if (w === lw && h === lh) return; lw = w; lh = h;
+    if (ch < 0) return;
+    const c = ch; ch = -1; setCh(c);
+  }).observe(scene);
+  // First frame: place everything without a fly-in from the corner.
+  scene.classList.add('nt');
   storyUpd();
+  setTimeout(() => requestAnimationFrame(() => scene.classList.remove('nt')), 60);
 }
