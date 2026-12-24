@@ -1,6 +1,7 @@
 // Home page behaviour: animations, story player, lightbox, tabs, slider, Q&A, booking pop-up and phone menu.
 // Same script as your Annual Report design. It runs once after React has drawn the page.
 import { CALENDAR_URL, FEED, STORIES, SHARK_PHOTOS, VSL } from '../data.js';
+import { lazyCalendar } from '../../../lib/calendarEmbed.js';
 
 let started = false;
 
@@ -462,8 +463,9 @@ export default function initHome() {
   // Booking modal
   const modal = $('#modal'), calLink = $('#calLink');
   if (CALENDAR_URL) calLink.href = CALENDAR_URL; else calLink.removeAttribute('target');
+  const loadCal = lazyCalendar($('#calFrame'), CALENDAR_URL);
   let lastFocus = null;
-  const openM = () => { lastFocus = document.activeElement; modal.classList.add('on'); $('#mclose').focus(); };
+  const openM = () => { lastFocus = document.activeElement; modal.classList.add('on'); loadCal(); $('#mclose').focus(); };
   const closeM = () => { modal.classList.remove('on'); lastFocus && lastFocus.focus(); };
   $$('.book').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openM(); }));
   $('#mclose').addEventListener('click', closeM);

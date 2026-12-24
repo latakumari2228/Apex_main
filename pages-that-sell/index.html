@@ -53,6 +53,8 @@ fbq('track', 'PageView');
 <script>
 // Meta Pixel Lead + GA4 generate_lead: once per page view, when a booking button (Book a call / Book my free audit) or a Calendly link is clicked.
 (function(){var sent=false;document.addEventListener('click',function(e){if(sent||!e.target||!e.target.closest)return;if(e.target.closest('.book,[data-book],a[href*="calendly.com"]')){sent=true;if(window.fbq)window.fbq('track','Lead');if(window.gtag)window.gtag('event','generate_lead');}},true);})();
+// Meta Pixel Schedule + GA4 book_appointment: when a booking is completed in an embedded Calendly calendar.
+(function(){addEventListener('message',function(e){var h='';try{h=new URL(e.origin).hostname}catch(x){}if(!/(^|\.)calendly\.com$/.test(h))return;var d=e.data;if(d&&d.event==='calendly.event_scheduled'){if(window.fbq)window.fbq('track','Schedule');if(window.gtag)window.gtag('event','book_appointment');}});})();
 </script>
   </head>
   <body>
