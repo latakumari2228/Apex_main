@@ -23,30 +23,37 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1EFHXY57KS"></script>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" /></noscript>
+<!-- Google tag (gtag.js) + Meta Pixel.
+     Events are queued right away; the two tag libraries load once the page has painted
+     (or on the first tap/scroll/key), so they don't hold up first paint. Nothing is lost:
+     both libraries send every queued event when they arrive. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-1EFHXY57KS');
+  !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+  fbq('init', '9966490873459978');
+  fbq('track', 'PageView');
+  (function(){
+    var done = false;
+    function load(){
+      if (done) return; done = true;
+      ['https://www.googletagmanager.com/gtag/js?id=G-1EFHXY57KS', 'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(u){
+        var s = document.createElement('script'); s.async = true; s.src = u; document.head.appendChild(s);
+      });
+    }
+    function soon(){ setTimeout(load, 1200); }
+    if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(ev){ addEventListener(ev, load, { once: true, passive: true }); });
+    addEventListener('pagehide', load, { once: true });
+  })();
 </script>
-<!-- End Google tag -->
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '9966490873459978');
-fbq('track', 'PageView');
-</script>
-<!-- End Meta Pixel Code -->
+<!-- End Google tag + Meta Pixel -->
 <script>
 // Meta Pixel Lead + GA4 generate_lead: once per page view, when a booking button (Book a call / Book my free audit) or a Calendly link is clicked.
 (function(){var sent=false;document.addEventListener('click',function(e){if(sent||!e.target||!e.target.closest)return;if(e.target.closest('.book,[data-book],a[href*="calendly.com"]')){sent=true;if(window.fbq)window.fbq('track','Lead');if(window.gtag)window.gtag('event','generate_lead');}},true);})();
