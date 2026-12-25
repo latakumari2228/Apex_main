@@ -1,11 +1,17 @@
 import { CALENDAR_URL } from '../config/site.js';
+import { useEffect, useRef } from 'react';
 import { toCalendarEmbed } from '../lib/links.js';
+import { lazyCalendar } from '../../../lib/calendarEmbed.js';
 
 const EMBED = toCalendarEmbed(CALENDAR_URL);
 const MONTH = new Date().toLocaleString('en-IN', { month: 'long', year: 'numeric' });
 
 // 14. FINAL CTA
 export default function FinalCta({ v }) {
+  // The calendar gets its src after the page is idle, or as soon as a Book button is hovered or touched,
+  // so it is already drawn when the visitor scrolls to it (lib/calendarEmbed.js).
+  const calRef = useRef(null);
+  useEffect(() => { if (EMBED) lazyCalendar(calRef.current, CALENDAR_URL); }, []);
   return (
     <>
       <section id="book" className="band ink glow-b final-spot">
@@ -65,9 +71,8 @@ export default function FinalCta({ v }) {
             </div>
             {EMBED ? (
               <iframe
+                ref={calRef}
                 title="Book your free website audit"
-                src={EMBED}
-                loading="lazy"
                 style={{ display: 'block', width: '100%', height: '720px', border: 0, background: '#fff' }}
               />
             ) : (

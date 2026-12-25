@@ -467,7 +467,7 @@ export default function initHome() {
   // Booking modal
   const modal = $('#modal'), calLink = $('#calLink');
   if (CALENDAR_URL) calLink.href = CALENDAR_URL; else calLink.removeAttribute('target');
-  const loadCal = lazyCalendar($('#calFrame'), CALENDAR_URL);
+  const loadCal = lazyCalendar($('#calFrame'), CALENDAR_URL, $('#calLoading'), modal);
   let lastFocus = null;
   const openM = () => { lastFocus = document.activeElement; modal.classList.add('on'); loadCal(); $('#mclose').focus(); };
   const closeM = () => { modal.classList.remove('on'); lastFocus && lastFocus.focus(); };

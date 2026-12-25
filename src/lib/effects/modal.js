@@ -6,7 +6,7 @@ import { lazyCalendar } from '../calendarEmbed.js';
 export default function initModal() {
   const modal = $('#modal'), calLink = $('#calLink'), mctx = $('#mctx');
   if (CALENDAR_URL) { calLink.href = CALENDAR_URL; calLink.target = '_blank'; calLink.rel = 'noopener'; }
-  const loadCal = lazyCalendar($('#calFrame'), CALENDAR_URL);
+  const loadCal = lazyCalendar($('#calFrame'), CALENDAR_URL, $('#calLoading'), modal);
   let lastFocus = null;
   const openM = ctx => { lastFocus = document.activeElement; mctx.textContent = ctx || ''; mctx.classList.toggle('on', !!ctx); modal.classList.add('on'); loadCal(); $('#mclose').focus(); };
   const closeM = () => { modal.classList.remove('on'); lastFocus && lastFocus.focus(); };

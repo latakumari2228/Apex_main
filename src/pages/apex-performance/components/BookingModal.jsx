@@ -1,5 +1,5 @@
 // Booking pop-up
-// The Calendly calendar is embedded inline and loads the first time the pop-up opens (lib/initHome.js).
+// The Calendly calendar is embedded inline and pre-loaded before the pop-up opens (lib/calendarEmbed.js).
 export default function BookingModal() {
   return (
     <div className="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">

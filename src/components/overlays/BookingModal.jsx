@@ -1,5 +1,5 @@
 // Booking pop-up. Every .book button opens it (logic: lib/effects/modal.js adds .on).
-// The Calendly calendar is embedded inline and loads the first time the pop-up opens.
+// The Calendly calendar is embedded inline and pre-loaded before the pop-up opens (lib/calendarEmbed.js).
 export default function BookingModal() {
   return (
     <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"
