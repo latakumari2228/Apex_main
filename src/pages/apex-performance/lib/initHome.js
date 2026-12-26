@@ -310,7 +310,8 @@ export default function initHome() {
     $('#sCount').textContent = pad(si + 1) + ' / ' + pad(STORIES.length); $('#sNote').textContent = it.note;
     const pi = (si - 1 + STORIES.length) % STORIES.length, ni = (si + 1) % STORIES.length;
     peekPrev.innerHTML = media(STORIES[pi], pi, 9); peekNext.innerHTML = media(STORIES[ni], ni, 9);
-    if (vids[ni]) vids[ni].preload = 'metadata';
+    // Warm up the next reel only once the player is on screen (nothing downloads before that).
+    if (sInView && vids[ni]) vids[ni].preload = 'metadata';
     sLeft = DUR; sT0 = performance.now();
   };
   const tick = t => {
@@ -361,7 +362,14 @@ export default function initHome() {
   phone.addEventListener('mouseleave', () => { sHold = false; play(); });
   phone.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
   showStory(0);
-  new IntersectionObserver(es => es.forEach(e => { sInView = e.isIntersecting; sInView ? play() : pause(); }), { threshold: 0.35 }).observe(phone);
+  new IntersectionObserver(es => es.forEach(e => {
+    sInView = e.isIntersecting;
+    if (sInView) {
+      const v = curVid(); if (v && v.preload === 'none') v.preload = 'auto';
+      const nv = vids[(si + 1) % STORIES.length]; if (nv && nv.preload === 'none') nv.preload = 'metadata';
+    }
+    sInView ? play() : pause();
+  }), { threshold: 0.35 }).observe(phone);
 
   // Lightbox for feed posts (click) and stories (double-click / long view)
   const lxMedia = $('#lxMedia'), lxCap = $('#lxCap');

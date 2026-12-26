@@ -14,9 +14,9 @@ export default function Footer() {
           <a href="https://www.instagram.com/apexconsulting.co/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://www.youtube.com/@ecomaditya/featured" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.linkedin.com/company/apex-consulting-com/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://apex-consulting.co/policies/privacy-policy" target="_blank" rel="noopener">Privacy</a>
-          <a href="https://apex-consulting.co/policies/terms-of-service" target="_blank" rel="noopener">Terms</a>
-          <a href="https://apex-consulting.co/policies/refund-policy" target="_blank" rel="noopener">Refunds</a>
+          <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy</a>
+          <a href="/terms-of-service/" target="_blank" rel="noopener">Terms</a>
+          <a href="/refund-policy/" target="_blank" rel="noopener">Refunds</a>
         </nav>
       </div>
     </footer>

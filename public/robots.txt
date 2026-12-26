@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://apex-consulting.co/sitemap.xml
+Sitemap: https://www.apex-consulting.co/sitemap.xml
