@@ -6,17 +6,26 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "fonts": "node scripts/build-fonts.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@fontsource-variable/caveat": "^6.0.0",
+    "@fontsource-variable/inter-tight": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource/anton": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@rollup/wasm-node": "4.69.3",
     "@vitejs/plugin-react": "^6.3.1",
     "autoprefixer": "^10.4.20",
+    "beasties": "^0.5.7",
+    "image-size": "^2.4.0",
     "postcss": "^8.4.49",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^3.4.17",
     "vite": "^8.4.4"
   },
