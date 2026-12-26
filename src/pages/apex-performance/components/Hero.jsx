@@ -1,5 +1,9 @@
 // 1. Hero + Vsl
 // Same markup as your Annual Report design. Text, links and images can be edited here.
+import { Fragment } from 'react';
+
+const H1_WORDS = "We've been scaling D2C brands for 7 years.".split(' ');
+
 export default function Hero() {
   return (
     <section className="band dark hero" id="top">
@@ -24,7 +28,8 @@ export default function Hero() {
         </div>
       </nav>
       <div className="wrap">
-        <h1 id="h1">We've been scaling D2C brands for 7 years.</h1>
+        {/* The words rise in one after another (CSS only, home.css), so the headline doesn't wait for JavaScript. */}
+        <h1 id="h1">{H1_WORDS.map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className="w" style={{ '--i': i }}>{w}</span></Fragment>)}</h1>
         <p className="punch">In agency years, that's <span className="pm">basically a century.</span></p>
         <p className="lede">We take fewer brands than we could, give each one a full team, and <span className="k">grow it like it's ours.</span> <span className="c">It's a very inefficient business model. It also works.</span></p>
         <p className="vsl-l">Watch this first. It's the closest thing to an audit you'll get without booking one.</p>

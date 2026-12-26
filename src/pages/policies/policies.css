@@ -1,4 +1,6 @@
 *,*::before,*::after{box-sizing:border-box}
+/* Images carry their real width/height (added at build): keep the height in proportion unless a rule sets it. */
+img{height:auto}
 html,body{margin:0}
 body{background:#F6F6F3;color:#141416;font-family:'Inter Tight',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit}

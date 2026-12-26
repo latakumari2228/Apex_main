@@ -432,3 +432,7 @@ p{margin:0;font-size:17px;line-height:1.6}
 .search input:focus,.search input:focus-visible{outline:0;box-shadow:none}
 .search input::-webkit-search-decoration,.search input::-webkit-search-cancel-button{-webkit-appearance:none}
 .search:focus-within{border-color:#255DC8;box-shadow:0 0 0 3px rgba(37,93,200,.15)}
+
+/* Below-the-fold sections skip layout and paint until they come near the screen: a faster first paint.
+   contain-intrinsic-size keeps the scrollbar steady (auto = remembers the real height once drawn). */
+html:not(.cv-off) #root>div>section.band,html:not(.cv-off) #root>div>footer{content-visibility:auto;contain-intrinsic-size:auto 900px}

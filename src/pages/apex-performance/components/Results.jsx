@@ -45,11 +45,11 @@ export default function Results() {
           </div>
           <div className="side">
             <div className="blk">
-              <h4>The challenge</h4>
+              <h3>The challenge</h3>
               <p>Ad fatigue, 300+ variants to manage and a brand that had to stay premium while selling hard.</p>
             </div>
             <div className="blk">
-              <h4>What we did</h4>
+              <h3>What we did</h3>
               <ul className="did">
                 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span>Built a buying journey instead of shouting "SALE" at people</span></li>
                 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span>Organised a 300+ variant catalogue so customers could actually find things</span></li>
@@ -96,11 +96,11 @@ export default function Results() {
           </div>
           <div className="side">
             <div className="blk">
-              <h4>The challenge</h4>
+              <h3>The challenge</h3>
               <p>Buyers didn't trust the brand yet, inventory was a guessing game and sales came in waves.</p>
             </div>
             <div className="blk">
-              <h4>What we did</h4>
+              <h3>What we did</h3>
               <ul className="did">
                 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span>Made 50+ UGC pieces to build trust before asking for the sale</span></li>
                 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span>Found the 20% of products driving 80% of sales and put the budget there</span></li>
@@ -138,7 +138,7 @@ export default function Results() {
           </div>
           <div className="side">
             <div className="blk" style={{ border: "0" }}>
-              <h4>Why it's here</h4>
+              <h3>Why it's here</h3>
               <p style={{ fontSize: "19px" }}>This is where we test things before we suggest them to you. If it doesn't work on our store, you never hear about it. <span className="m">If it does, you get it first.</span></p>
             </div>
           </div>
@@ -164,7 +164,7 @@ export default function Results() {
           </div>
           <div className="side">
             <div className="blk" style={{ border: "0" }}>
-              <h4>Space for your newer brands</h4>
+              <h3>Space for your newer brands</h3>
               <p>Add up to three more tabs with this structure: one brand under ₹10L/month, one at ₹10–50L and one above ₹50L, so every founder finds a brand like theirs.</p>
             </div>
           </div>

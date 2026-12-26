@@ -10,6 +10,8 @@ KEYWORD SYSTEM: .k serif italic = the point · .m highlighter = the promise · .
 */
 :root{color-scheme:light;--blue:#255DC8;--blue2:#1B4AA6;--sky:#8FB0FF;--ink:#0B0D12;--ink2:#131824;--ink3:#1B2130;--mist:#F8F9FF;--white:#fff;--line:#E2E6F2;--line2:rgba(255,255,255,.1);--slate:#5B6275;--slate2:#98A1B8;--lime:#C6FF3D;--red:#E5484D;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
+/* Images carry their real width/height (added at build): keep the height in proportion unless a rule sets it. */
+img{height:auto}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{display:block}
@@ -98,8 +100,9 @@ p{margin:0}
 .pill .num{color:#fff}
 .pill i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
 .hero h1{max-width:16ch}
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.hero.go h1 .w{opacity:1;transform:none}
+.hero h1 .w{display:inline-block;animation:w-fade .6s ease both,w-rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--i,0) * .07s)}
+@keyframes w-fade{from{opacity:0}}
+@keyframes w-rise{from{transform:translateY(.35em)}}
 .punch{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,38px);color:#C9D1E4;margin-top:18px;letter-spacing:-.01em}
 .hero .lede{margin-left:auto;margin-right:auto;text-align:center}
 .vsl-l{margin-top:60px;font-size:15px;color:#C9D1E4;max-width:60ch}
@@ -205,7 +208,7 @@ p{margin:0}
 .chart{position:relative;height:210px;margin-top:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#fff,var(--mist));overflow:hidden}
 .chart svg{position:absolute;inset:0;width:100%;height:100%}
 .chart .cap{position:absolute;left:14px;top:10px;font-size:12.5px;color:var(--slate)}
-.side h4{margin:0 0 8px;font-size:13px;color:var(--slate);font-weight:600}
+.side h3{margin:0 0 8px;font-size:13px;color:var(--slate);font-weight:600;letter-spacing:inherit;line-height:inherit;text-wrap:inherit}
 .side .blk{padding:22px 0;border-bottom:1px solid var(--line)}
 .side .blk:first-child{padding-top:0}
 .did{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -985,3 +988,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 
 /* Brand logos: show their real colors (no grey filter) */
 .lg img,.rl img,.lc img{filter:none;opacity:1}
+
+/* Below-the-fold sections skip layout and paint until they come near the screen: a faster first paint.
+   contain-intrinsic-size keeps the scrollbar steady (auto = remembers the real height once drawn). */
+html:not(.cv-off) #root>section.band:not(.hero),html:not(.cv-off) #root>footer{content-visibility:auto;contain-intrinsic-size:auto 900px}

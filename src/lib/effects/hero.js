@@ -41,7 +41,7 @@ export default function initHero() {
     $$('g', beams).forEach((g, j) => g.classList.toggle('on', j === i));
     $('#panel').style.setProperty('--hc', h.c); $('#panel').style.setProperty('--hct', h.ct);
     tb.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('done', j < i); b.setAttribute('aria-selected', j === i); });
-    pbody.innerHTML = `<div class="sw" style="display:flex;flex-direction:column;gap:13px"><span class="tg">${h.tag}</span><h3>${h.name}</h3><p class="pl1">${h.line}</p><ul>${h.pts.map(p => `<li>${tick}<span>${p}</span></li>`).join('')}</ul><div class="fig"><b>${h.fig}</b><span>${h.figl}</span></div><a class="go" href="${h.link}" target="_blank" rel="noopener">${h.go} <span>→</span></a></div>`;
+    pbody.innerHTML = `<div class="sw" style="display:flex;flex-direction:column;gap:13px"><span class="tg">${h.tag}</span><h2>${h.name}</h2><p class="pl1">${h.line}</p><ul>${h.pts.map(p => `<li>${tick}<span>${p}</span></li>`).join('')}</ul><div class="fig"><b>${h.fig}</b><span>${h.figl}</span></div><a class="go" href="${h.link}" target="_blank" rel="noopener">${h.go} <span>→</span></a></div>`;
     if (user) { ecoAuto = false; tabs3.classList.add('paused'); clearTimeout(ecoT); }
     else if (ecoAuto) { clearTimeout(ecoT); ecoT = setTimeout(() => showHouse((hi + 1) % 3), 5200); }
   };

@@ -450,3 +450,11 @@ input:focus-visible {
 .top .btn.book:hover {
   background: linear-gradient(135deg, #2257c0 0%, #2a68dc 45%, #7aa3ff 100%);
 }
+
+/* Below-the-fold sections skip layout and paint until they come near the screen: a faster first paint.
+   contain-intrinsic-size keeps the scrollbar steady (auto = remembers the real height once drawn). */
+html:not(.cv-off) #root > section.band:not(.hero),
+html:not(.cv-off) #root > footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

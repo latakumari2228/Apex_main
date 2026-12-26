@@ -2,7 +2,8 @@
 import { LINKS } from '../../config/site.js';
 
 const link = 'text-[#DDE3F0] no-underline hover:text-white';
-const h4 = 'm-0 mb-2.5 text-[14px] text-white';
+// Footer column labels are h3 so headings don't skip a level after the page's last h2; styled exactly like the h4 they replaced.
+const h4 = 'm-0 mb-2.5 text-[14px] text-white [font-weight:inherit] [letter-spacing:inherit] [line-height:inherit] [text-wrap:inherit]';
 
 export default function Footer() {
   return (
@@ -21,7 +22,7 @@ export default function Footer() {
           <span className="c !text-lime">Still scrolling? That's the kind of attention we get for our clients' ads.</span>
         </div>
         <div>
-          <h4 className={h4}>The houses</h4>
+          <h3 className={h4}>The houses</h3>
           <nav aria-label="Houses" className="grid gap-2">
             <a className={link} href={LINKS.apex} target="_blank" rel="noopener">Apex Performance</a>
             <a className={link} href={LINKS.hook} target="_blank" rel="noopener">Hook House</a>
@@ -30,7 +31,7 @@ export default function Footer() {
           </nav>
         </div>
         <div>
-          <h4 className={h4}>Apex</h4>
+          <h3 className={h4}>Apex</h3>
           <nav aria-label="Company" className="grid gap-2">
             <a className={link} href="#story">Our story</a>
             <a className={link} href="#founder">Founder</a>

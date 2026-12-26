@@ -79,7 +79,6 @@ export default function VslPlayer({ onMinutes }) {
           src={`${EMBED}${EMBED.includes('?') ? '&' : '?'}autoplay=1&mute=1&playsinline=1&muted=1`}
           title="Pages That Sell video"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-          allowFullScreen
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
         />
       )}

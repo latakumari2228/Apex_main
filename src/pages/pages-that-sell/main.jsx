@@ -1,15 +1,5 @@
-import { StrictMode } from 'react';
-import { createRoot, hydrateRoot } from 'react-dom/client';
-import App from './App.jsx';
 import './styles.css';
+import afterPaint from '../../lib/afterPaint.js';
 
-// The built page already holds the rendered HTML (scripts/prerender.mjs): hydrate it.
-// In `npm run dev` the root is empty, so draw it.
-const el = document.getElementById('root');
-const app = (
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
-if (el.hasChildNodes()) hydrateRoot(el, app);
-else createRoot(el).render(app);
+// Styles load with the page; React and the page code load after the first paint (lib/afterPaint.js).
+afterPaint(() => import('./boot.jsx'));

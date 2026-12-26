@@ -5,31 +5,17 @@ import { lazyCalendar } from '../../../lib/calendarEmbed.js';
 
 let started = false;
 
-export default function initHome() {
+// Gives the main thread back to the browser for a moment, so the setup below runs as several short tasks.
+const nextTask = () => new Promise(r => setTimeout(r, 0));
+
+export default async function initHome() {
   if (started) return;
   started = true;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Hero headline: split into words for the stagger
-  const h1 = $('#h1');
-  const wrapWords = node => {
-    [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(t => {
-          if (!t) return;
-          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
-          const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.appendChild(s);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1) { n.classList.add('w'); }
-    });
-  };
-  wrapWords(h1);
-  $$('.w', h1).forEach((w, i) => w.style.transitionDelay = (i * 0.07) + 's');
-  requestAnimationFrame(() => setTimeout(() => $('.hero').classList.add('go'), 500));
+  // Hero headline: the word-by-word rise is pure CSS (Hero.jsx + home.css), so it plays on first paint.
   setTimeout(() => $$('.hero .pm').forEach(m => m.classList.add('in')), 1500);
 
 
@@ -111,7 +97,7 @@ export default function initHome() {
       if (!$('iframe.vsl-video', v)) {
         const f = document.createElement('iframe');
         f.className = 'vsl-video'; f.src = embed; f.title = 'Apex Performance video';
-        f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true;
+        f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; // 'fullscreen' here replaces the old allowfullscreen attribute
         v.appendChild(f);
         setTimeout(() => $('#heroBtn').classList.add('nudge'), 60000);
         // The player lays itself out once, for the size it loaded at. If the frame later changes width a
@@ -147,10 +133,14 @@ export default function initHome() {
     vid.play().catch(() => {});
   };
   $('#play').addEventListener('click', () => startVsl(false));
-  // The autoplaying player (several MB) starts once the page itself has loaded, so it doesn't compete
-  // with the first paint. A click on play before then starts it straight away (startVsl reuses it).
+  // The autoplaying player (several MB) starts once the page has loaded and the browser is idle, so it
+  // doesn't compete with the first paint or hydration. A click on play before then starts it straight away
+  // (startVsl reuses it); the "Vol. 07" cover with its play button shows until then.
   const autoStart = () => { if (!$('#vsl').classList.contains('playing')) startVsl(true); };
-  if (document.readyState === 'complete') autoStart(); else addEventListener('load', autoStart, { once: true });
+  const whenIdle = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(autoStart, { timeout: 1500 }) : autoStart()), 300);
+  if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true });
+
+  await nextTask(); // let the browser paint and handle taps between chunks (no long task)
 
   // Results tabs
   const tabs = $$('.tab'), panels = $$('.rp');
@@ -256,6 +246,8 @@ export default function initHome() {
 
 
 
+  await nextTask(); // let the browser paint and handle taps between chunks (no long task)
+
   // ===== Creative archive =====
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = n => String(n).padStart(2, '0');
@@ -286,7 +278,7 @@ export default function initHome() {
   // Story player: plays each client reel in the phone, then moves on to the next one
   const slidesEl = $('#slides'), barsEl = $('#bars');
   const storyMedia = (it, i) => it.video
-    ? `<video src="${esc(it.video)}" poster="${esc(it.src)}" muted playsinline preload="none" aria-label="${esc(it.brand)} story ad"></video>`
+    ? `<video src="${esc(it.video)}" data-poster="${esc(it.src)}" muted playsinline preload="none" aria-label="${esc(it.brand)} story ad"></video>`
     : media(it, i, 9);
   slidesEl.innerHTML = STORIES.map((it, i) => `<div class="slide" data-i="${i}">${storyMedia(it, i)}</div>`).join('');
   barsEl.innerHTML = STORIES.map(() => '<i><b></b></i>').join('');
@@ -362,6 +354,13 @@ export default function initHome() {
   phone.addEventListener('mouseleave', () => { sHold = false; play(); });
   phone.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
   showStory(0);
+  // Reel covers (posters) load only when the player gets close to the screen, not with the page.
+  const pio = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    pio.disconnect();
+    vids.forEach(v => { if (v && v.dataset.poster) v.poster = v.dataset.poster; });
+  }, { rootMargin: '800px 0px' });
+  pio.observe(phone);
   new IntersectionObserver(es => es.forEach(e => {
     sInView = e.isIntersecting;
     if (sInView) {
@@ -396,6 +395,8 @@ export default function initHome() {
     el.innerHTML = src ? `<img src="${esc(src)}" alt="${nm} on Shark Tank India" loading="lazy">` : `Photo: ${nm}<br>on Shark Tank India`;
   });
   $$('.tank-card').forEach(c => io.observe(c));
+
+  await nextTask(); // let the browser paint and handle taps between chunks (no long task)
 
   // Revenue tracker that travels with the scroll
   const tIds = ['top','behind','portfolio','sharks','creatives','market','why','results','phases','process','questions','fit','founder','book-section'];

@@ -638,10 +638,12 @@
   padding: 4px 11px;
   border-radius: 99px;
 }
-.panel h3 {
+/* The house name is an h2 (it follows the page h1); same look as before. */
+.panel h2 {
   font-size: clamp(24px, 2.4vw, 32px);
   letter-spacing: -0.025em;
   line-height: 1.1;
+  max-width: none;
 }
 .panel .pl1 {
   font-family: var(--serif);

@@ -1,15 +1,6 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App.jsx';
 import './index.css';
+import afterPaint from './lib/afterPaint.js';
 
-// The built page already holds the rendered HTML (scripts/prerender.mjs): hydrate it.
-// In `npm run dev` the root is empty, so draw it.
-const el = document.getElementById('root');
-const app = (
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
-if (el.hasChildNodes()) ReactDOM.hydrateRoot(el, app);
-else ReactDOM.createRoot(el).render(app);
+// Styles load with the page (render-blocking, so nothing flashes unstyled).
+// React and the page code load after the first paint: see lib/afterPaint.js.
+afterPaint(() => import('./boot.jsx'));

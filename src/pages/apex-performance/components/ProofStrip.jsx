@@ -1,6 +1,5 @@
 // Proof Strip
 // Same markup as your Annual Report design. Text, links and images can be edited here.
-import './ProofStrip.css';
 
 // Shark Tank photos under "We don't bring it up much". Files are in public/images/shark-tank/.
 const SHARK_TANK_PHOTOS = [

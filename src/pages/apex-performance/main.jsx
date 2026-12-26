@@ -1,9 +1,6 @@
-import { createRoot, hydrateRoot } from 'react-dom/client';
-import App from './App.jsx';
+import './components/ProofStrip.css';
 import './home.css';
+import afterPaint from '../../lib/afterPaint.js';
 
-// The built page already holds the rendered HTML (scripts/prerender.mjs): hydrate it.
-// In `npm run dev` the root is empty, so draw it.
-const el = document.getElementById('root');
-if (el.hasChildNodes()) hydrateRoot(el, <App />);
-else createRoot(el).render(<App />);
+// Styles load with the page; React and the page code load after the first paint (lib/afterPaint.js).
+afterPaint(() => import('./boot.jsx'));
