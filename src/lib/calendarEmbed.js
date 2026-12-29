@@ -1,6 +1,8 @@
 // Calendly (or Cal.com) inline embed for the booking pop-up and the inline calendar.
-// The calendar is warmed before anyone asks for it: once the page is idle, and straight away
-// when a Book button is hovered, focused or touched. Opening the pop-up then only reveals it.
+// The calendar is warmed before anyone asks for it: on the visitor's first scroll, tap, key press or
+// mouse move (the inline calendar: once it comes near the screen), and straight away when a Book
+// button is hovered, focused or touched. Opening the pop-up then only reveals it. Nothing from
+// Calendly loads while the page itself is loading.
 export function calendarEmbedUrl(url) {
   try {
     const u = new URL(url);
@@ -20,17 +22,31 @@ export function calendarEmbedUrl(url) {
 
 const BOOK = '.book,[data-book]';
 
-// Calls fn once: after the page is idle (~2 s after load at most), or as soon as a Book button
-// is hovered, focused or touched, whichever comes first.
-export function warmCalendarSoon(fn) {
+// Runs fn once, on the visitor's first scroll, tap, key press or mouse move: the same moment the
+// tracking tags load (window.__firstInteraction, set up in each page's <head>).
+export function onFirstInteraction(fn) {
+  if (typeof window === 'undefined') return;
+  if (window.__firstInteraction) { window.__firstInteraction(fn); return; }
   let done = false;
+  const opts = { capture: true, passive: true };
+  const evs = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown', 'mousemove'];
+  const go = () => { if (done) return; done = true; evs.forEach(ev => removeEventListener(ev, go, opts)); setTimeout(fn, 0); };
+  evs.forEach(ev => addEventListener(ev, go, opts));
+}
+
+// Calls fn once: as soon as a Book button is hovered, focused or touched, or else on the first
+// interaction. With near (an element): when that element comes within ~800px of the screen instead.
+export function warmCalendarSoon(fn, near) {
+  let done = false, io = null;
   const go = () => { if (done) return; done = true; off(); fn(); };
   const onIntent = e => { if (e.target && e.target.closest && e.target.closest(BOOK)) go(); };
   const evs = ['pointerover', 'focusin', 'touchstart'];
-  const off = () => evs.forEach(ev => document.removeEventListener(ev, onIntent, true));
+  const off = () => { evs.forEach(ev => document.removeEventListener(ev, onIntent, true)); if (io) io.disconnect(); };
   evs.forEach(ev => document.addEventListener(ev, onIntent, { capture: true, passive: true }));
-  const idle = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : go()), 500);
-  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  if (near && typeof IntersectionObserver !== 'undefined') {
+    io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, { rootMargin: '800px 0px' });
+    io.observe(near);
+  } else onFirstInteraction(go);
   return go;
 }
 
@@ -81,7 +97,7 @@ export function lazyCalendar(iframe, url, loadingEl, host) {
     iframe.src = src;
   };
   const open = () => { opened = true; warmHost(false); start(); };
-  warmCalendarSoon(start);
+  warmCalendarSoon(start, host ? null : iframe); // no pop-up (the inline calendar): load it as it comes near the screen
   iframe.__openCal = open;
   return open;
 }

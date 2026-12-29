@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { VIDEO } from '../config/site.js';
 import { VIDEO_FILE, VSL_POSTER } from '../assets/index.js';
 import { toEmbedUrl } from '../lib/links.js';
+import { onFirstInteraction } from '../../../lib/calendarEmbed.js';
 
 const EMBED = toEmbedUrl(VIDEO.url);
 const FILE = VIDEO_FILE || (/\.(mp4|webm|mov)(\?|$)/i.test(VIDEO.url) ? VIDEO.url : '');
@@ -14,14 +15,18 @@ export default function VslPlayer({ onMinutes }) {
   const [playing, setPlaying] = useState(HAS_VIDEO);
   const has = HAS_VIDEO;
   const coverRef = useRef(null);
-  // The YouTube player sizes itself once, when it loads. Loading it while the frame is off-screen or
-  // still settling (mobile) leaves the video as a small box in the corner, so wait until the frame
-  // is near the viewport and has its real size.
+  // The YouTube player (from another server) loads on the visitor's first scroll, tap, key press or
+  // mouse move, so none of its code runs while the page loads; the blue cover shows until then.
+  // It also sizes itself once, when it loads. Loading it while the frame is off-screen or still
+  // settling (mobile) leaves the video as a small box in the corner, so it also waits until the
+  // frame is near the viewport and has its real size.
+  const [woke, setWoke] = useState(false);
   const [ready, setReady] = useState(false);
+  useEffect(() => { if (EMBED) onFirstInteraction(() => setWoke(true)); }, []);
 
   useEffect(() => {
     const el = coverRef.current;
-    if (!el || ready) return;
+    if (!el || ready || !woke) return;
     if (typeof IntersectionObserver === 'undefined') { setReady(true); return; }
     const io = new IntersectionObserver(
       (entries) => {
@@ -34,7 +39,7 @@ export default function VslPlayer({ onMinutes }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [ready]);
+  }, [ready, woke]);
 
   // Reload the player if the frame changes width a lot after it loaded (phone rotation, desktop ->
   // mobile view), otherwise it keeps its old layout as a small box in the corner.

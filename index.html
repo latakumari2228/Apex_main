@@ -23,9 +23,11 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!--fonts-->
 <!-- Google tag (gtag.js) + Meta Pixel.
-     Events are queued right away; the two tag libraries load once the page has painted
-     (or on the first tap/scroll/key), so they don't hold up first paint. Nothing is lost:
-     both libraries send every queued event when they arrive. -->
+     Events are queued right away. The two tag libraries load on the visitor's first scroll, tap,
+     key press or mouse move, so no other server's code runs while the page loads. Nothing is lost:
+     both libraries send every queued event when they arrive.
+     window.__firstInteraction(fn) runs fn at that same moment (the Calendly calendar and the video
+     players use it); straight away if it has already happened. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -36,19 +38,20 @@
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
   fbq('init', '9966490873459978');
   fbq('track', 'PageView');
-  (function(){
-    var done = false;
-    function load(){
+  (function(w){
+    var done = false, waiting = [], opts = { capture: true, passive: true };
+    var evs = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown', 'mousemove'];
+    function go(){
       if (done) return; done = true;
+      evs.forEach(function(ev){ removeEventListener(ev, go, opts); });
       ['https://www.googletagmanager.com/gtag/js?id=G-1EFHXY57KS', 'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(u){
         var s = document.createElement('script'); s.async = true; s.src = u; document.head.appendChild(s);
       });
+      setTimeout(function(){ while (waiting.length) { try { waiting.shift()(); } catch (e) {} } }, 0);
     }
-    function soon(){ setTimeout(load, 1200); }
-    if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
-    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(ev){ addEventListener(ev, load, { once: true, passive: true }); });
-    addEventListener('pagehide', load, { once: true });
-  })();
+    w.__firstInteraction = function(fn){ if (done) setTimeout(fn, 0); else waiting.push(fn); };
+    evs.forEach(function(ev){ addEventListener(ev, go, opts); });
+  })(window);
 </script>
 <!-- End Google tag + Meta Pixel -->
 <script>

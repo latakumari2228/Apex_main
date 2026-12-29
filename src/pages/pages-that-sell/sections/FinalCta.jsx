@@ -8,8 +8,8 @@ const MONTH = new Date().toLocaleString('en-IN', { month: 'long', year: 'numeric
 
 // 14. FINAL CTA
 export default function FinalCta({ v }) {
-  // The calendar gets its src after the page is idle, or as soon as a Book button is hovered or touched,
-  // so it is already drawn when the visitor scrolls to it (lib/calendarEmbed.js).
+  // The calendar gets its src once it comes within ~800px of the screen, or as soon as a Book button is
+  // hovered or touched, so it is already drawn when the visitor scrolls to it (lib/calendarEmbed.js).
   const calRef = useRef(null);
   useEffect(() => { if (EMBED) lazyCalendar(calRef.current, CALENDAR_URL); }, []);
   return (

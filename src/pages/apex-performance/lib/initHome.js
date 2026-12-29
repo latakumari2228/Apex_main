@@ -1,7 +1,7 @@
 // Home page behaviour: animations, story player, lightbox, tabs, slider, Q&A, booking pop-up and phone menu.
 // Same script as your Annual Report design. It runs once after React has drawn the page.
 import { CALENDAR_URL, FEED, STORIES, SHARK_PHOTOS, VSL } from '../data.js';
-import { lazyCalendar } from '../../../lib/calendarEmbed.js';
+import { lazyCalendar, onFirstInteraction } from '../../../lib/calendarEmbed.js';
 
 let started = false;
 
@@ -133,12 +133,14 @@ export default async function initHome() {
     vid.play().catch(() => {});
   };
   $('#play').addEventListener('click', () => startVsl(false));
-  // The autoplaying player (several MB) starts once the page has loaded and the browser is idle, so it
-  // doesn't compete with the first paint or hydration. A click on play before then starts it straight away
-  // (startVsl reuses it); the "Vol. 07" cover with its play button shows until then.
-  const autoStart = () => { if (!$('#vsl').classList.contains('playing')) startVsl(true); };
-  const whenIdle = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(autoStart, { timeout: 1500 }) : autoStart()), 300);
-  if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true });
+  // The autoplaying player (Wistia, from another server) starts muted on the visitor's first scroll, tap,
+  // key press or mouse move, so none of its code runs while the page loads; the "Vol. 07" cover with its
+  // play button shows until then. If that first tap or key press is on the play button itself, the
+  // click starts it with sound instead.
+  let playPressed = false;
+  ['pointerdown', 'keydown'].forEach(ev => $('#play').addEventListener(ev, () => { playPressed = true; }));
+  const autoStart = () => { if (!playPressed && !$('#vsl').classList.contains('playing')) startVsl(true); };
+  onFirstInteraction(autoStart);
 
   await nextTask(); // let the browser paint and handle taps between chunks (no long task)
 
